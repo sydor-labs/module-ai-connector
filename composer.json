@@ -1,0 +1,21 @@
+{
+    "name": "sydor-labs/module-ai-connector",
+    "description": "Shared AI provider credentials and API clients for Gemini, Claude, OpenAI and Perplexity.",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "require": {
+        "php": "~7.4.0||~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "ext-curl": "*",
+        "magento/framework": "^103.0",
+        "magento/module-backend": "^102.0",
+        "magento/module-config": "^101.2"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Sydor\\AiConnector\\": ""
+        }
+    }
+}

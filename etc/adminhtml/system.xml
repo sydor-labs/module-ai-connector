@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="sydor" translate="label" sortOrder="400">
+            <label>Sydor</label>
+        </tab>
+        <section id="ai_connector" translate="label" type="text" sortOrder="15" showInDefault="1">
+            <label>AI Providers</label>
+            <tab>sydor</tab>
+            <resource>Sydor_AiConnector::config</resource>
+            <group id="gemini" translate="label" type="text" sortOrder="10" showInDefault="1">
+                <label>Google (Gemini)</label>
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="10" showInDefault="1">
+                    <label>API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment><![CDATA[From <em>aistudio.google.com &rarr; Get API key</em>. Stored encrypted.]]></comment>
+                </field>
+            </group>
+            <group id="claude" translate="label" type="text" sortOrder="20" showInDefault="1">
+                <label>Anthropic (Claude)</label>
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="10" showInDefault="1">
+                    <label>API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment><![CDATA[From <em>platform.claude.com &rarr; Settings &rarr; API keys</em>. Stored encrypted. Scope the key to a single workspace; billed from the Console balance, not a Claude subscription.]]></comment>
+                </field>
+            </group>
+            <group id="openai" translate="label" type="text" sortOrder="30" showInDefault="1">
+                <label>OpenAI (GPT)</label>
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="10" showInDefault="1">
+                    <label>API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment><![CDATA[From <em>platform.openai.com &rarr; API keys</em>. Stored encrypted. Requests are sent with <code>store: false</code>.]]></comment>
+                </field>
+            </group>
+            <group id="perplexity" translate="label" type="text" sortOrder="40" showInDefault="1">
+                <label>Perplexity</label>
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="10" showInDefault="1">
+                    <label>API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment><![CDATA[From <em>perplexity.ai &rarr; API Platform &rarr; API Keys</em>. Stored encrypted.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
